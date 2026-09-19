@@ -56,6 +56,7 @@ public class HomeTheatreFacade {
                 String command = line[0];
                 String arg = (line.length == 2 ? line[1] : "");
                 switch (command) {
+                    case "r" -> commands.offer(player::changeRepeat);
                     case "s" -> commands.offer(player::pause);
                     case "d" -> commands.offer(player::next);
                     case "a" -> commands.offer(player::previous);

@@ -7,12 +7,17 @@ class PlayerDVD {
     private DVD currDisk;
     private State currState =  State.STOPPED;
     private int currStr;
+    private boolean repeat = false;
 
     String step(){
         if (currState != State.PLAYING || currDisk == null) return null;
         if (currStr >= currDisk.duration()){
-            currState = State.STOPPED;
-            return currDisk.vid()[currDisk.duration() - 1];
+            if(repeat){
+                currStr = 1;
+            } else {
+                currState = State.STOPPED;
+                return currDisk.vid()[currDisk.duration() - 1];
+            }
         }
 
         String frame = currDisk.vid()[currStr - 1];
@@ -66,5 +71,9 @@ class PlayerDVD {
 
     public boolean isPlaying() {
         return currState == State.PLAYING && currDisk != null && currStr <= currDisk.duration();
+    }
+
+    public void changeRepeat(){
+        this.repeat = !repeat;
     }
 }
